@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo Bahía 79 · Tarifas al día</title>
+<meta name="description" content="Habitaciones y espacios de Bahía 79 Apartasuite, en Manga, Cartagena. Cotiza tus fechas con la tarifa al día.">
+<meta property="og:title" content="Catálogo Bahía 79 · Tarifas al día">
+<meta property="og:description" content="Diez categorías, terraza y jacuzzi frente a la bahía de Cartagena. Cotiza tus fechas.">
+<meta property="og:image" content="https://bahia-79.github.io/catalogo/portada.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icono.png">
+<link rel="preload" href="fonts/lora-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Lora;font-weight:400;font-display:swap;src:url(fonts/lora-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:300;font-display:swap;src:url(fonts/poppins-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(fonts/poppins-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(fonts/poppins-latin-500-normal.woff2) format("woff2")}
+:root{--tinta:#161616;--gris:#666;--suave:#8f8f8f;--linea:#e7e5e1;--fondo:#fff;--papel:#f6f4ef}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:300 15.5px/1.65 Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.ph{background:var(--papel) center/cover no-repeat;overflow:hidden;border-radius:6px}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:400;margin:0;letter-spacing:-.005em;line-height:1.12}
+p{margin:0}
+.eti{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gris);font-weight:400}
+.num{font-variant-numeric:tabular-nums}
+.solo-pdf{display:none}
+@page{size:A4;margin:0}
+
+/* barra */
+.barra{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);box-shadow:0 1px 0 var(--linea)}
+.barra-in{max-width:1080px;margin:0 auto;padding:9px 20px;display:flex;align-items:center;gap:12px}
+.marca{display:flex;align-items:center;gap:9px;font-size:11px;letter-spacing:.24em;font-weight:500;text-decoration:none;color:inherit;flex:none}
+.marca img{width:20px;height:20px;object-fit:contain}
+.resumen{margin:0 auto 0 6px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:400;color:var(--tinta);background:var(--papel);border:0;border-radius:999px;padding:8px 14px;cursor:pointer;font-family:inherit;min-width:0}
+.resumen span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;background:var(--tinta);color:#fff;font:500 14px Poppins,system-ui,sans-serif;padding:12px 20px;cursor:pointer;text-decoration:none;white-space:nowrap;transition:transform .15s,opacity .15s;flex:none}
+.btn:active{transform:scale(.97)}
+.btn[disabled]{opacity:.55;cursor:progress}
+.btn svg,.btn2 svg{width:17px;height:17px;flex:none}
+.btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--tinta);border-radius:999px;color:var(--tinta);font:500 14px Poppins,system-ui,sans-serif;padding:11px 20px;text-decoration:none;background:#fff;cursor:pointer}
+.punto{width:8px;height:8px;border-radius:50%;background:#bbb;flex:none}
+.punto.ok{background:#1f9d62}
+.punto.car{background:#d9a300;animation:late 1.1s ease-in-out infinite}
+.punto.mal{background:#c44}
+@keyframes late{50%{opacity:.25}}
+
+/* hojas */
+.hoja{max-width:1080px;margin:0 auto;padding:72px 20px 0}
+.cab,.pie{display:none}
+.intro{color:var(--gris);max-width:62ch;margin-top:14px;font-size:16px}
+.hoja h2{font-size:clamp(32px,5vw,46px)}
+
+/* portada */
+.portada{padding-top:34px}
+.portada .logo{width:min(250px,62vw);height:auto;object-fit:contain;margin:0 auto 26px}
+.portada .foto{aspect-ratio:3/2}
+.coti{margin-top:26px;background:var(--papel);border-radius:22px;padding:26px 28px 28px}
+.coti-fechas{font-family:Lora,serif;font-size:clamp(28px,5.2vw,46px);line-height:1.12;margin-top:8px}
+.coti-sub{font-size:17px;font-weight:400;margin-top:8px}
+.coti-guia{font-size:15px;font-weight:500;margin-top:10px}
+.coti-guia:empty{display:none}
+.coti-form{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:stretch}
+.campo{display:flex;flex-direction:column;gap:2px;border-radius:14px;padding:8px 14px 9px;background:#fff;min-width:160px;flex:1}
+.campo>span{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gris);font-weight:400}
+.campo input{border:0;padding:0;margin:0;background:none;font:400 16px Poppins,system-ui,sans-serif;color:var(--tinta);outline:none;min-height:26px;width:100%}
+.campo:focus-within{box-shadow:0 0 0 1.5px var(--tinta)}
+.pers{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:26px}
+.pers b{font:400 16px Poppins;min-width:1.4em;text-align:center}
+.pers button{width:30px;height:30px;border-radius:50%;border:0;background:var(--papel);display:grid;place-items:center;cursor:pointer;color:var(--tinta);padding:0}
+.pers button svg{width:15px;height:15px}
+.coti-form .btn{flex:1 1 100%;padding:15px 20px;font-size:15px}
+.coti-nota:not(.solo-pdf){display:flex}
+.coti-nota{align-items:center;gap:8px;font-size:12.5px;color:var(--gris);margin-top:14px}
+.sub-portada{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-top:30px}
+.sub-portada h1{font-size:clamp(30px,5vw,44px);margin-top:6px}
+.sub-portada .der{text-align:right;font-size:13.5px;color:var(--gris);line-height:1.9;white-space:nowrap}
+
+/* bienvenida */
+.foto-ancha{aspect-ratio:3/2;margin-top:28px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.lista{background:var(--papel);border-radius:18px;padding:22px 24px}
+.lista h4{margin:0 0 10px;font:400 11px Poppins;letter-spacing:.22em;text-transform:uppercase;color:var(--gris)}
+.lista div{padding:5px 0;font-weight:400;font-size:15px}
+
+/* tabla */
+.para{display:inline-block;margin-top:18px;padding:10px 18px;border-radius:999px;background:var(--papel);color:var(--tinta);font-size:14.5px;font-weight:500}
+.tabla{width:100%;border-collapse:separate;border-spacing:0 6px;margin-top:18px;font-size:15px}
+.tabla th{font:400 10.5px Poppins;letter-spacing:.18em;text-transform:uppercase;text-align:left;padding:0 14px 4px;color:var(--gris);white-space:nowrap}
+.tabla td{padding:14px;background:var(--papel);vertical-align:middle;color:var(--gris)}
+.tabla td:first-child{border-radius:14px 0 0 14px}
+.tabla td:last-child{border-radius:0 14px 14px 0}
+.tabla td.nom{color:var(--tinta);font-weight:500}
+.tabla td.nom a{color:inherit;text-decoration:none}
+.tabla .pre{text-align:right;color:var(--tinta);white-space:nowrap}
+.tabla td.pre b{font:400 21px Lora,serif}
+.tabla small{display:block;font-size:11.5px;color:var(--suave);font-weight:300}
+.tabla tr.no td{opacity:.55}
+.notas{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;margin-top:16px;font-size:13px;color:var(--gris)}
+
+/* habitación */
+.gal{display:grid;gap:8px;grid-template-columns:repeat(var(--n,2),1fr)}
+.gal .g0{grid-column:1/-1}
+.gal .ph{aspect-ratio:16/9}
+.cuerpo{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:0 30px;margin-top:26px;align-items:start}
+.cuerpo h2{margin-top:8px}
+.ficha{margin-top:18px;display:grid;gap:9px}
+.fila{display:grid;grid-template-columns:108px 1fr;gap:12px;font-size:15px}
+.fila b{font-weight:300;color:var(--gris)}
+.fila span{font-weight:400}
+.precio{background:var(--papel);border-radius:22px;padding:24px 26px}
+.precio .cop{font-family:Lora,serif;font-size:24px;line-height:1.1;margin-top:10px}
+.precio .val{font-family:Lora,serif;font-size:50px;line-height:1.15}
+.precio .val.txt{font-size:26px;line-height:1.2;margin-top:10px}
+.precio .por{font-size:14px;color:var(--gris);margin-top:6px}
+.precio .tot{font-size:16px;font-weight:500;margin-top:8px}
+.pl{margin-top:16px;display:grid;gap:5px}
+.pl h5{margin:0 0 2px;font:400 10.5px Poppins;letter-spacing:.18em;text-transform:uppercase;color:var(--gris)}
+.pl div{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;color:var(--gris)}
+.pl div span:last-child{color:var(--tinta);font-weight:400}
+.aviso{margin-top:14px;font-size:12px;color:var(--suave);line-height:1.5}
+.chip{display:inline-block;margin-top:14px;padding:6px 13px;border-radius:999px;font-size:12.5px;font-weight:500;background:#f7dddd;color:#8f1f1f}
+.chip.min{background:#f8e9bf;color:#6b4a00}
+
+/* zonas */
+.zona .gal{margin-top:26px}
+.zona .gal .ph{aspect-ratio:3/2}
+.zona figure,.dosfotos figure{margin:0}
+.zona figcaption{font-size:13px;color:var(--gris);padding-top:7px}
+.dosfotos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:26px}
+.dosfotos .ph{aspect-ratio:2/3}
+.dosfotos b{display:block;font-weight:500;font-size:15px;margin-top:10px}
+.dosfotos p{font-size:14px;color:var(--gris)}
+.caja{background:var(--papel);border-radius:22px;padding:24px 26px;margin-top:26px}
+.normas{display:grid;grid-template-columns:1fr 1fr;gap:9px 28px;margin-top:14px}
+.normas>div{display:grid;gap:9px;align-content:start}
+
+/* contacto */
+.final{text-align:center;padding-bottom:80px}
+.final .logo{width:min(230px,58vw);height:auto;object-fit:contain;margin:0 auto 30px}
+.final .intro{margin-left:auto;margin-right:auto}
+.datos{max-width:540px;margin:28px auto 0;text-align:left;background:var(--papel);border-radius:22px;padding:24px 26px;display:grid;gap:11px}
+.datos .fila{grid-template-columns:120px 1fr;align-items:baseline}
+.datos a{color:inherit;text-decoration:none}
+.acciones{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--tinta);color:#fff;padding:12px 20px;border-radius:999px;font-size:13.5px;font-weight:400;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center}
+.toast.ver{opacity:1;transform:translate(-50%,0)}
+
+/* velo: mientras se arma el PDF y cuando está listo */
+#velo{position:fixed;inset:0;z-index:50;background:rgba(246,244,239,.97);display:none;align-items:center;justify-content:center;padding:24px;text-align:center}
+#velo.ver{display:flex}
+.velo-in{max-width:360px;width:100%}
+.velo-in h3{font-size:28px}
+.velo-in p{color:var(--gris);margin-top:8px;font-size:14.5px}
+.prog{height:6px;border-radius:99px;background:#e2dfd8;margin-top:22px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--tinta);border-radius:99px;transition:width .3s}
+.velo-bot{display:grid;gap:10px;margin-top:24px}
+</style>
+<style id="css-movil" media="screen and (max-width:720px)">
+  body{font-size:15px}
+  .hoja{padding-top:56px}
+  .barra-in{padding:8px 12px;gap:8px}
+  .marca span{display:none}
+  .resumen{font-size:12px;padding:8px 12px;margin-left:0}
+  .btn.exp{padding:10px 14px;font-size:13px}
+  .coti{padding:22px 18px 20px;border-radius:20px}
+  .campo{min-width:0;flex:1 1 40%}
+  .campo.cp{flex-basis:100%}
+  .dos,.notas,.normas{grid-template-columns:1fr}
+  .cuerpo{grid-template-columns:1fr}
+  .precio{margin-top:22px}
+  .tabla{font-size:14.5px}
+  .tabla .oc,.tabla th:nth-child(3),.tabla td:nth-child(3){display:none}
+  .tabla th{letter-spacing:.1em}
+  .tabla td.pre b{font-size:19px}
+  .tabla td{padding:13px 12px}
+  .tabla th{padding:0 12px 4px}
+  .sub-portada{flex-direction:column;align-items:flex-start}
+  .sub-portada .der{text-align:left}
+  .fila{grid-template-columns:96px 1fr}
+</style>
+<style id="css-pdf" media="print">
+  /* Hojas A4, igual en impresión y en el PDF que se arma en el celular */
+  html,body{background:#fff}
+  body{font-size:10pt;line-height:1.55;width:210mm}
+  .barra,.toast,.solo-pantalla{display:none!important}
+  .solo-pdf{display:block}
+  .hoja{max-width:none;width:210mm;height:297mm;margin:0;padding:10mm 14mm 8mm;display:flex;flex-direction:column;break-after:page;page-break-after:always;overflow:hidden;position:relative;background:#fff}
+  .hoja:last-of-type{break-after:auto;page-break-after:auto}
+  .hoja>.med{flex:1;min-height:0}
+  .cab{display:flex;justify-content:space-between;align-items:center;font-size:7pt;letter-spacing:.22em;text-transform:uppercase;color:var(--gris);padding-bottom:6mm}
+  .cab b{display:flex;align-items:center;gap:2mm;color:var(--tinta);font-weight:500}
+  .cab img{width:4.5mm;height:4.5mm;object-fit:contain}
+  .pie{display:flex;justify-content:space-between;font-size:7.5pt;color:var(--gris);padding-top:3mm}
+  .eti{font-size:7.5pt}
+  .hoja h2{font-size:28pt}
+  .intro{font-size:11pt;margin-top:3.5mm;max-width:150mm;line-height:1.5}
+  .ph{border-radius:2mm}
+  .chip,.para,.precio,.coti,.lista,.caja,.datos,.tabla td,.ph{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  /* portada */
+  .portada{padding:12mm 14mm 8mm}
+  .portada .logo{width:60mm;margin:0 auto 8mm}
+  .portada .foto{aspect-ratio:auto;height:128mm}
+  .coti{margin-top:7mm;padding:8mm 9mm;border-radius:5mm}
+  .coti .eti{font-size:8.5pt}
+  .coti-fechas{font-size:30pt;margin-top:2.5mm}
+  .coti-sub{font-size:14pt;margin-top:3mm}
+  .coti-guia{font-size:11.5pt;margin-top:3mm}
+  .coti-nota{font-size:8.5pt;margin-top:4mm}
+  .sub-portada{margin-top:7mm;flex:1;align-items:flex-end}
+  .sub-portada h1{font-size:24pt;margin-top:1.5mm}
+  .sub-portada .der{font-size:9pt}
+  .portada .pie,.final .pie{letter-spacing:.22em;text-transform:uppercase;font-size:7pt}
+  /* bienvenida */
+  .foto-ancha{margin-top:8mm;height:92mm;aspect-ratio:auto}
+  .dos{gap:5mm;margin-top:7mm}
+  .lista{border-radius:4mm;padding:7mm 8mm}
+  .lista h4{font-size:7.5pt;margin-bottom:3mm}
+  .lista div{font-size:11pt;padding:1.7mm 0}
+  /* tabla */
+  .para{margin-top:5mm;padding:2.6mm 6mm;font-size:11pt}
+  .tabla{font-size:10.5pt;margin-top:4mm;border-spacing:0 1.3mm;line-height:1.35}
+  .tabla th{font-size:7pt;padding:0 4mm 1mm}
+  .tabla td{padding:2.3mm 4mm}
+  .tabla td:first-child{border-radius:3mm 0 0 3mm}
+  .tabla td:last-child{border-radius:0 3mm 3mm 0}
+  .tabla td.pre b{font-size:16pt}
+  .tabla small{font-size:8pt}
+  .notas{font-size:8.5pt;gap:2mm 8mm;margin-top:3mm;line-height:1.45}
+  /* habitación */
+  .gal{gap:2.5mm}
+  .hab .gal .g0{aspect-ratio:auto;height:94mm}
+  .hab .gal .ph:not(.g0){aspect-ratio:auto;height:43mm}
+  .loft .gal{--n:3!important}
+  .loft .gal .g0{height:74mm}
+  .loft .gal .ph:not(.g0){height:28mm}
+  .cuerpo{gap:0 7mm;margin-top:7mm;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+  .cuerpo h2{margin-top:2.5mm;line-height:1.15}
+  .ficha{margin-top:5mm;gap:2.4mm}
+  .fila{grid-template-columns:27mm 1fr;gap:3mm;font-size:10.5pt}
+  .precio{padding:6.5mm 7mm;border-radius:5mm}
+  .precio .cop{font-size:15pt;margin-top:2mm}
+  .precio .val{font-size:34pt;line-height:1.15}
+  .precio .val.txt{font-size:17pt;margin-top:2mm}
+  .precio .por{font-size:10pt;margin-top:2mm}
+  .precio .tot{font-size:12pt;margin-top:2.5mm}
+  .pl{margin-top:4.5mm;gap:1.2mm}
+  .pl h5{font-size:7pt;margin-bottom:.5mm}
+  .pl div{font-size:10pt}
+  .loft .pl{gap:.5mm;margin-top:3.5mm}
+  .loft .pl div{font-size:9pt}
+  .loft .cuerpo{margin-top:5mm}
+  .aviso{font-size:7.5pt;margin-top:3mm}
+  .chip{font-size:8.5pt;padding:1.4mm 3.4mm;margin-top:3.5mm}
+  /* zonas */
+  .zona .gal{margin-top:7mm}
+  .zona .gal .g0{aspect-ratio:auto;height:118mm}
+  .zona .gal .ph:not(.g0){aspect-ratio:auto;height:58mm}
+  .zona .gal.tres .ph:not(.g0){height:40mm}
+  .zona figcaption{font-size:8.5pt;padding-top:2mm}
+  .dosfotos{gap:2.5mm;margin-top:7mm}
+  .dosfotos .ph{aspect-ratio:auto;height:112mm}
+  .dosfotos b{font-size:10.5pt;margin-top:3mm}
+  .dosfotos p{font-size:9.5pt}
+  .caja{border-radius:5mm;padding:6.5mm 8mm;margin-top:7mm}
+  .normas{gap:2.4mm 8mm;margin-top:4mm}
+  .normas>div{gap:2.4mm}
+  /* contacto */
+  .final{padding-top:48mm}
+  .final .logo{width:70mm;margin-bottom:12mm}
+  .final .intro{max-width:110mm;font-size:11.5pt}
+  .datos{max-width:120mm;margin-top:12mm;border-radius:5mm;padding:8mm 9mm;gap:3.4mm}
+  .datos .fila{grid-template-columns:30mm 1fr;font-size:11pt}
+</style>
+</head>
+<body>
+
+<div class="barra" id="barra">
+  <div class="barra-in">
+    <a class="marca" href="#inicio"><img src="img/icono.png" alt=""><span>BAHÍA 79</span></a>
+    <button class="resumen" id="resumen" type="button" title="Cambiar fechas y personas"><i class="punto car" id="punto"></i><span id="resumen-txt">Tu cotización</span></button>
+    <button class="btn exp" data-exportar type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>Exportar en PDF</button>
+  </div>
+</div>
+
+<section class="hoja portada" id="inicio">
+  <div class="med" style="display:flex;flex-direction:column">
+    <img class="logo" src="img/logo.png" alt="Bahía 79 Aparta Suite">
+    <div class="ph foto" data-f="p01_1" role="img" aria-label="Terraza de Bahía 79 frente a la bahía de Cartagena"></div>
+    <div class="coti">
+      <div class="eti" id="coti-eti">Tu cotización</div>
+      <div class="coti-fechas" id="coti-fechas">—</div>
+      <div class="coti-sub" id="coti-sub"></div>
+      <div class="coti-guia" id="coti-guia"></div>
+      <div class="coti-form solo-pantalla">
+        <label class="campo"><span>Llegada</span><input type="date" id="f-in"></label>
+        <label class="campo"><span>Salida</span><input type="date" id="f-out"></label>
+        <div class="campo cp"><span>Personas</span><div class="pers">
+          <button type="button" id="p-menos" aria-label="Una persona menos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+          <b id="p-num">2</b>
+          <button type="button" id="p-mas" aria-label="Una persona más"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
+        </div></div>
+        <button class="btn" data-exportar type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>Exportar esta cotización en PDF</button>
+      </div>
+      <div class="coti-nota solo-pantalla"><i class="punto car" id="punto2"></i><span id="estado">Buscando la tarifa actual en LobbyPMS…</span></div>
+      <div class="coti-nota solo-pdf" id="nota-pdf"></div>
+    </div>
+    <div class="sub-portada"><div><div class="eti">Catálogo · todas nuestras categorías</div><h1>Habitaciones y espacios</h1></div><div class="der">10 categorías<br>Terraza · Jacuzzi · Recepción 24 h</div></div>
+  </div>
+  <div class="pie"><span>Manga · Cartagena de Indias</span><span>bahia79apartasuite.com</span></div>
+</section>
+
+<main id="catalogo"></main>
+<div class="toast" id="toast" role="status"></div>
+<div id="velo"><div class="velo-in">
+  <div id="velo-arma"><h3>Armando tu PDF</h3><p id="velo-txt">Un momento…</p><div class="prog"><i id="velo-prog"></i></div></div>
+  <div id="velo-listo" hidden><h3>Tu PDF está listo</h3><p id="velo-res" style="white-space:pre-line;background:#fff;border-radius:16px;padding:14px 16px;text-align:left;color:var(--tinta);font-weight:400;margin-top:14px"></p><p id="velo-cop" style="font-size:12.5px">Este mensaje va con el PDF. También queda copiado, por si la app no lo pega sola.</p><div class="velo-bot">
+    <button class="btn" id="velo-compartir" type="button">Enviar por WhatsApp u otra app</button>
+    <button class="btn2" id="velo-bajar" type="button">Descargar</button>
+    <button class="btn2" id="velo-cerrar" type="button" style="border-color:transparent">Cerrar</button></div></div>
+</div></div>
+
+<script>
+/* ============ Contenido fijo del catálogo ============ */
+const WA = 'https://wa.me/573106927718';
+const BASE = 'Aire acondicionado, Smart TV, nevera minibar, escritorio, baño privado y WiFi';
+const CATS = [
+ {n:1, eti:'Habitación', nom:'Junior Suite', corto:'Junior Suite', hasta:2, cama:'Queen', coc:'No', bal:'No', nino:50000,
+  desc:'La más compacta de la casa. Cama Queen, escritorio y lo justo para descansar después de recorrer Cartagena.',
+  ficha:[['Huéspedes','1 o 2 personas'],['Cama','Queen'],['Cocina','No incluye'],['Balcón','No incluye'],['Incluye',BASE]], fotos:['p04_1','p04_2','p04_3']},
+ {n:2, eti:'Habitación', nom:'Standard', corto:'Standard', hasta:2, cama:'King', coc:'No', bal:'No', nino:50000,
+  desc:'Cama King y espacio para moverse con calma. Para viajes de trabajo o escapadas cortas.',
+  ficha:[['Huéspedes','1 o 2 personas'],['Cama','King'],['Cocina','No incluye'],['Balcón','No incluye'],['Incluye',BASE]], fotos:['p05_1','p05_2','p05_3']},
+ {n:3, eti:'Habitación', nom:'Con cocina', corto:'Con cocina', hasta:2, cama:'King', coc:'Sí', bal:'No', nino:50000,
+  desc:'Tu propia cocina dotada dentro de la habitación. Para quedarte varios días y vivir Cartagena a tu ritmo.',
+  ficha:[['Huéspedes','1 o 2 personas'],['Cama','King'],['Cocina','Privada y dotada'],['Balcón','No incluye'],['Incluye',BASE]], fotos:['p06_1','p06_2','p06_3']},
+ {n:4, eti:'Habitación', nom:'Con balcón', corto:'Con balcón', hasta:2, cama:'King', coc:'No', bal:'Sí', nino:56000,
+  desc:'Balcón exterior para el café de la mañana y la brisa de la tarde. Cama King y espacio de sobra.',
+  ficha:[['Huéspedes','1 o 2 personas'],['Cama','King'],['Cocina','No incluye'],['Balcón','Exterior'],['Incluye',BASE]], fotos:['p07_1','p07_2','p07_3']},
+ {n:5, eti:'Habitación', nom:'Balcón y cocina', corto:'Balcón y cocina', hasta:2, cama:'King', coc:'Sí', bal:'Sí', nino:56000,
+  desc:'Balcón con vista y cocina integrada. Para quien quiere la brisa de afuera y su propio desayuno.',
+  ficha:[['Huéspedes','1 o 2 personas'],['Cama','King'],['Cocina','Integrada'],['Balcón','Con vista'],['Incluye',BASE]], fotos:['p08_1','p08_2','p08_3']},
+ {n:6, eti:'Habitación', nom:'Deluxe con cocina y balcón', corto:'Deluxe cocina y balcón', hasta:2, cama:'King', coc:'Sí', bal:'Sí', nino:56000,
+  desc:'Cocina privada dotada, balcón exterior y cama King. Pensada para estadías largas.',
+  ficha:[['Huéspedes','1 o 2 personas'],['Cama','King'],['Cocina','Privada y dotada'],['Balcón','Exterior'],['Incluye',BASE]], fotos:['p09_1','p09_2','p09_3']},
+ {n:7, eti:'Habitación', nom:'Deluxe vista al mar', corto:'Deluxe vista al mar', hasta:2, cama:'King', coc:'Sí', bal:'Sí', nino:56000,
+  desc:'Ventanal y balcón frente al agua. Despiertas mirando la bahía de Cartagena.',
+  ficha:[['Huéspedes','1 o 2 personas'],['Cama','King'],['Cocina','Privada y dotada'],['Balcón','Exterior, vista al mar'],['Incluye',BASE]], fotos:['p10_1','p10_2','p10_3']},
+ {n:8, eti:'Grupos', nom:'Múltiple dúplex', corto:'Múltiple dúplex', hasta:4, cama:'1 King + 3 sencillas', coc:'No', bal:'No', nino:50000,
+  desc:'Dúplex tipo loft en dos niveles, para grupos de hasta cuatro. Dos aires y dos Smart TV.',
+  ficha:[['Huéspedes','Hasta 4 personas'],['Camas','1 King y 3 individuales'],['Cocina','No incluye'],['Equipos','2 aires acondicionados y 2 Smart TV'],['Incluye','Nevera minibar, baño privado y WiFi']], fotos:['p11_1','p11_2','p11_3']},
+ {n:9, eti:'Grupos', nom:'Múltiple dúplex con cocina', corto:'Múltiple dúplex con cocina', hasta:4, cama:'1 King + 3 sencillas', coc:'Sí', bal:'No', nino:50000,
+  desc:'El dúplex para cuatro, con cocina propia. Para familias y grupos que se quedan varios días.',
+  ficha:[['Huéspedes','Hasta 4 personas'],['Camas','1 King y 3 individuales'],['Cocina','Privada'],['Equipos','2 aires acondicionados y 2 Smart TV'],['Incluye','Nevera minibar, baño privado y WiFi']], fotos:['p12_1','p12_2','p12_3']},
+ {n:10, eti:'Apartamento', nom:'Apartamento tipo loft', corto:'Apartamento tipo loft', hasta:10, cama:'2 King, camarote y sofá cama', coc:'Sí', bal:'No', nino:50000, loft:1,
+  desc:'Apartamento completo con dos baños y cocina privada. Todo el grupo bajo el mismo techo.',
+  ficha:[['Huéspedes','Hasta 10 personas'],['Camas','2 King, 1 camarote y 1 sofá cama'],['Baños','2 privados'],['Cocina','Privada'],['Equipos','3 aires acondicionados, 2 Smart TV y WiFi']], fotos:['p13_1','p13_2','p13_3','p13_4']}
+];
+const NINO_TEMPORADA = 100000;
+
+/* ============ Tarifas ============ */
+const PROXY = 'https://b79-proxy.onrender.com/?action=api_tarifas';
+const Q = new URLSearchParams(location.search);
+const ESTATICO = Q.has('estatico');
+let T = null, FUENTE = '';
+const $ = id => document.getElementById(id);
+const hoy = () => new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10);   // día en Cartagena
+const mas = (f, n) => { const d = new Date(f + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const esF = f => /^\d{4}-\d{2}-\d{2}$/.test(f || '');
+const DS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'], MS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const fCorta = f => { const d = new Date(f + 'T12:00:00Z'); return DS[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + MS[d.getUTCMonth()]; };
+const fMin = f => { const d = new Date(f + 'T12:00:00Z'); return d.getUTCDate() + ' ' + MS[d.getUTCMonth()]; };
+const cop = v => Math.round(v).toLocaleString('es-CO');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const SEL = { in: esF(Q.get('llegada')) ? Q.get('llegada') : hoy(), out: '', per: Math.min(10, Math.max(1, parseInt(Q.get('personas'), 10) || 2)) };
+SEL.out = esF(Q.get('salida')) && Q.get('salida') > SEL.in ? Q.get('salida') : mas(SEL.in, 1);
+if (SEL.in < hoy()) { SEL.in = hoy(); SEL.out = mas(SEL.in, 1); }
+
+function noches() { const l = []; for (let f = SEL.in; f < SEL.out && l.length < 60; f = mas(f, 1)) l.push(f); return l; }
+const nN = () => noches().length;
+const perTxt = n => n + (n === 1 ? ' persona' : ' personas');
+const nocTxt = n => n + (n === 1 ? ' noche' : ' noches');
+
+// Tarifa de una categoría para las fechas elegidas: suma noche por noche, para cada número de personas.
+function tarifa(n) {
+  const c = T && T.categorias && T.categorias.find(x => x.ctg === n);
+  const ns = noches();
+  if (!c) return null;
+  let tot = null, minimo = 0, cupo = 1e9;
+  for (const f of ns) {
+    const d = c.dias[f];
+    if (!d || !d.p || !Object.keys(d.p).length) return { fuera: true };
+    if (tot === null) { tot = {}; for (const k in d.p) tot[k] = d.p[k]; }
+    else for (const k of Object.keys(tot)) { if (k in d.p) tot[k] += d.p[k]; else delete tot[k]; }
+    minimo = Math.max(minimo, d.m || 0); cupo = Math.min(cupo, d.d || 0);
+  }
+  const ks = Object.keys(tot || {}).map(Number).sort((a, b) => a - b);
+  if (!ks.length) return { fuera: true };
+  return { tot, ks, n: ns.length, minimo, cupo, max: ks[ks.length - 1] };
+}
+function leidoTxt() {
+  if (!T || !T.leido) return '';
+  const d = new Date(new Date(T.leido).getTime() - 5 * 3600e3);
+  let h = d.getUTCHours(), m = String(d.getUTCMinutes()).padStart(2, '0'); const ap = h < 12 ? 'a. m.' : 'p. m.'; h = h % 12 || 12;
+  const f = d.toISOString().slice(0, 10);
+  return (f === hoy() ? 'hoy' : 'el ' + fCorta(f)) + ' a las ' + h + ':' + m + ' ' + ap;
+}
+const fechasTxt = () => fCorta(SEL.in) + ' → ' + fCorta(SEL.out);
+
+// En qué página empiezan las habitaciones que sirven para el número de personas elegido.
+function guia() {
+  if (!T) return null;
+  const sirven = CATS.filter(c => { const t = tarifa(c.n); return t && !t.fuera && t.tot[SEL.per]; });
+  if (!sirven.length) return { pag: 0, txt: 'Para ' + perTxt(SEL.per) + ' en estas fechas escríbenos y te armamos la opción.' };
+  const pag = 3 + sirven[0].n, todas = sirven.length === CATS.length;
+  return { pag, txt: todas ? 'Las habitaciones empiezan en la página ' + pag + '. El resumen de precios está en la página 3.'
+    : 'Desliza hasta la página ' + pag + ': ahí empiezan las habitaciones para ' + perTxt(SEL.per) + '. El resumen de precios está en la página 3.' };
+}
+function mensaje() {
+  const g = guia();
+  return 'Cotización Bahía 79\npara ' + perTxt(SEL.per) + '\n\nDel ' + fCorta(SEL.in) + ' al ' + fCorta(SEL.out) + ' ' + SEL.out.slice(0, 4) + ' · ' + nocTxt(nN()) + (g ? '\n\n' + g.txt : '');
+}
+
+/* ============ Pintar ============ */
+const ICO_CAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>';
+const ICO_MSG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>';
+const PIE_TXT = 'Reserva directa · WhatsApp 310 692 7718 · bahia79apartasuite.com';
+let PAG = 1;
+const ph = (f, alt, cl) => '<div class="ph ' + (cl || '') + '" data-f="' + f + '" role="img" aria-label="' + esc(alt || '') + '"></div>';
+const cab = der => '<div class="cab"><b>Bahía 79</b><span>' + der + '</span></div>';
+const pie = () => '<div class="pie"><span>' + PIE_TXT + '</span><span>' + String(++PAG).padStart(2, '0') + '</span></div>';
+
+function bloquePrecio(c) {
+  const t = tarifa(c.n), P = SEL.per;
+  if (!t) return '<div class="eti">Tu tarifa</div><div class="val txt">Buscando la tarifa…</div>';
+  if (t.fuera) return '<div class="eti">Tu tarifa</div><div class="val txt">Consultar</div><div class="por">Para esas fechas aún no hay tarifa publicada. Escríbenos y te la confirmamos.</div>';
+  let h = '<div class="eti">Tu tarifa · ' + perTxt(P) + '</div>';
+  if (t.tot[P]) {
+    h += '<div class="cop">COP</div><div class="val num">' + cop(t.tot[P] / t.n) + '</div><div class="por">por noche · ' + perTxt(P) + '</div>';
+    h += '<div class="tot num">Total ' + nocTxt(t.n) + ': ' + cop(t.tot[P]) + '</div>';
+  } else h += '<div class="val txt">No aplica para ' + perTxt(P) + '</div><div class="por">Esta categoría recibe hasta ' + perTxt(t.max) + '.</div>';
+  const otros = t.ks.filter(k => k !== P);
+  h += '<div class="pl"><h5>Por noche con otra ocupación</h5>';
+  for (const k of otros) h += '<div><span>' + perTxt(k) + '</span><span class="num">' + cop(t.tot[k] / t.n) + '</span></div>';
+  h += '<div><span>Niño adicional</span><span class="num">' + cop(c.nino) + '</span></div>';
+  h += '<div><span>Niño en temporada</span><span class="num">' + cop(NINO_TEMPORADA) + '</span></div></div>';
+  if (t.cupo <= 0) h += '<span class="chip">Sin cupo en estas fechas</span>';
+  else if (t.minimo > t.n) h += '<span class="chip min">Mínimo ' + t.minimo + ' noches en estas fechas</span>';
+  h += '<p class="aviso">' + fechasTxt() + ' · ' + nocTxt(t.n) + '. Tarifa de LobbyPMS, leída ' + leidoTxt() + '; se confirma al reservar.</p>';
+  return h;
+}
+function hojaHab(c) {
+  const g = c.fotos.map((f, i) => ph(f, c.nom, i ? '' : 'g0')).join('');
+  return '<section class="hoja hab' + (c.loft ? ' loft' : '') + '" id="ctg' + c.n + '">' + cab('CTG ' + String(c.n).padStart(2, '0') + ' / 10') +
+    '<div class="med"><div class="gal" style="--n:' + Math.min(2, c.fotos.length - 1) + '">' + g + '</div>' +
+    '<div class="cuerpo"><div><div class="eti">' + c.eti + ' · CTG #' + c.n + '</div><h2>' + c.nom + '</h2><p class="intro">' + c.desc + '</p>' +
+    '<div class="ficha">' + c.ficha.map(f => '<div class="fila"><b>' + f[0] + '</b><span>' + f[1] + '</span></div>').join('') + '</div></div>' +
+    '<div class="precio">' + bloquePrecio(c) + '</div></div></div>' + pie() + '</section>';
+}
+function filaTabla(c) {
+  const t = tarifa(c.n), P = SEL.per; let v = '—', s = '', no = '';
+  if (t && t.fuera) v = 'Consultar';
+  else if (t && !t.tot[P]) { v = '<small>hasta ' + perTxt(t.max) + '</small>'; no = ' class="no"'; }
+  else if (t) { v = '<b class="num">' + cop(t.tot[P] / t.n) + '</b>'; s = '<small>' + (t.cupo <= 0 ? 'sin cupo' : t.n > 1 ? 'total ' + cop(t.tot[P]) : 'por noche') + '</small>'; }
+  return '<tr' + no + '><td class="num">' + String(c.n).padStart(2, '0') + '</td><td class="nom"><a href="#ctg' + c.n + '">' + c.corto + '</a></td><td>Hasta ' + c.hasta + '</td><td class="oc">' + c.cama + '</td><td class="oc">' + c.coc + '</td><td class="oc">' + c.bal + '</td><td class="pre">' + v + s + '</td></tr>';
+}
+function pintarPortada() {
+  const n = nN(), a = SEL.in.slice(0, 4), b = SEL.out.slice(0, 4);
+  $('coti-fechas').innerHTML = 'Del ' + fCorta(SEL.in) + (a !== b ? ' ' + a : '') + '<br>al ' + fCorta(SEL.out) + ' ' + b;
+  $('coti-sub').textContent = nocTxt(n) + ' · ' + perTxt(SEL.per);
+  $('resumen-txt').textContent = fMin(SEL.in) + ' → ' + fMin(SEL.out) + ' · ' + SEL.per + ' pers.';
+  $('p-num').textContent = SEL.per;
+  $('coti-eti').textContent = 'Cotización Bahía 79 · para ' + perTxt(SEL.per);
+  const g = guia(); $('coti-guia').textContent = g ? g.txt : '';
+  $('nota-pdf').textContent = 'Tarifas de LobbyPMS' + (T ? ', leídas ' + leidoTxt() : '') + '. La tarifa exacta se confirma al reservar.';
+}
+function pintar() {
+  pintarPortada(); PAG = 1;
+  let h = '';
+  h += '<section class="hoja">' + cab('Bienvenida') + '<div class="med"><h2>Manga, frente a la<br>bahía de Cartagena.</h2>' +
+    '<p class="intro">Bahía 79 es un edificio de apartasuites en Manga, a 10 minutos en carro del Centro Histórico y de Bocagrande. Diez categorías, desde la Junior Suite hasta el apartamento loft para grupos. Todas con baño privado, aire acondicionado y WiFi.</p>' +
+    ph('p02_1', 'Barra alta de la terraza', 'foto-ancha') + '<div class="dos">' +
+    '<div class="lista"><h4>En cada habitación</h4>' + ['Aire acondicionado', 'Smart TV', 'Nevera minibar', 'Escritorio', 'Baño privado', 'WiFi de alta velocidad'].map(x => '<div>' + x + '</div>').join('') + '</div>' +
+    '<div class="lista"><h4>En el edificio</h4>' + ['Recepción 24 horas', 'Personal permanente', 'Ascensor', 'Terraza con vista a la bahía', 'Jacuzzi y solárium', 'Zona social'].map(x => '<div>' + x + '</div>').join('') + '</div></div></div>' + pie() + '</section>';
+  h += '<section class="hoja" id="tabla">' + cab('Tu cotización') + '<div class="med"><h2>Elige tu habitación</h2>' +
+    '<p class="intro">Estas son todas nuestras categorías con la tarifa de tus fechas. El código CTG es el mismo de nuestro motor de reservas.</p>' +
+    '<div class="para">' + fechasTxt() + ' · ' + nocTxt(nN()) + ' · ' + perTxt(SEL.per) + '</div>' +
+    '<table class="tabla"><thead><tr><th>CTG</th><th>Categoría</th><th>Huésped.</th><th class="oc">Cama</th><th class="oc">Cocina</th><th class="oc">Balcón</th><th class="pre">Por noche COP</th></tr></thead><tbody>' +
+    CATS.map(filaTabla).join('') + '</tbody></table>' +
+    '<div class="notas"><p>Tarifa por noche en pesos colombianos para ' + perTxt(SEL.per) + ', tomada de LobbyPMS' + (T ? ' (leída ' + leidoTxt() + ')' : '') + '. La tarifa exacta se confirma al reservar.</p>' +
+    '<p>Todas incluyen baño privado, aire acondicionado, Smart TV, nevera minibar, escritorio y WiFi. No incluyen alimentación.</p></div></div>' + pie() + '</section>';
+  for (const c of CATS) h += hojaHab(c);
+  const fig = (f, t) => '<figure>' + ph(f, t) + '<figcaption>' + t + '</figcaption></figure>';
+  h += '<section class="hoja zona">' + cab('Zonas comunes') + '<div class="med"><div class="eti">Piso 5</div><h2 style="margin-top:8px">La terraza</h2>' +
+    '<p class="intro">Sala al aire libre con la bahía al frente. Para el café de la mañana, el atardecer o trabajar con brisa.</p>' +
+    '<div class="gal" style="--n:2">' + ph('p14_1', 'La terraza', 'g0') + fig('p14_2', 'Sala y mural de la casa') + fig('p14_3', 'Barra alta con vista a la bahía') + '</div></div>' + pie() + '</section>';
+  h += '<section class="hoja zona">' + cab('Zonas comunes') + '<div class="med"><div class="eti">Solárium</div><h2 style="margin-top:8px">Jacuzzi</h2>' +
+    '<p class="intro">Agua, tumbonas y pérgola en lo alto del edificio, con la ciudad alrededor. Consulta horarios en recepción.</p>' +
+    '<div class="gal tres" style="--n:3">' + ph('p15_1', 'Jacuzzi', 'g0') + fig('p15_2', 'Pérgola y jacuzzi') + fig('p15_3', 'Tumbonas al sol') + fig('p15_4', 'Rincón de sombra') + '</div></div>' + pie() + '</section>';
+  const norma = (a, b) => '<div class="fila"><b>' + a + '</b><span>' + b + '</span></div>';
+  h += '<section class="hoja">' + cab('Tu llegada') + '<div class="med"><div class="eti">Al llegar</div><h2 style="margin-top:8px">Recepción y ascensor</h2>' +
+    '<div class="dosfotos"><figure>' + ph('p16_1', 'Recepción') + '<b>Recepción 24 horas</b><p>Llegues a la hora que llegues, hay alguien para recibirte.</p></figure>' +
+    '<figure>' + ph('p16_2', 'Ascensor') + '<b>Ascensor</b><p>Sin cargar maletas por escaleras.</p></figure></div>' +
+    '<div class="caja"><div class="eti">Horarios y normas</div><div class="normas"><div>' + norma('Check-in', 'Desde las 3:00 p. m.') + norma('Check-out', 'Hasta las 11:00 a. m.') + norma('Ingreso antes', 'No garantizado. Se valida en recepción.') + norma('Equipaje', 'Lo guardamos si llegas antes, con costo') + '</div><div>' +
+    norma('Alimentación', 'No incluida') + norma('Mascotas', 'No se admiten') + norma('Niños', 'Tarifa por noche según categoría') + norma('Personal', 'Permanente en el edificio') + '</div></div></div></div>' + pie() + '</section>';
+  h += '<section class="hoja final" id="reserva"><div class="med"><img class="logo" src="img/logo.png" alt="Bahía 79 Aparta Suite"><h2>Reserva directa</h2>' +
+    '<p class="intro">Escríbenos y te confirmamos disponibilidad y tarifa del día.</p>' +
+    '<div class="datos"><div class="fila"><b class="eti">WhatsApp</b><span><a href="' + WA + '">310 692 7718</a></span></div><div class="fila"><b class="eti">Web</b><span><a href="https://bahia79apartasuite.com">bahia79apartasuite.com</a></span></div>' +
+    '<div class="fila"><b class="eti">Instagram</b><span>@bahia79apartasuite</span></div><div class="fila"><b class="eti">Dirección</b><span>Carrera 17 # 26-101, Av. California, Manga. Cartagena de Indias</span></div></div>' +
+    '<div class="acciones solo-pantalla"><a class="btn" href="' + WA + '">' + ICO_MSG + 'Escribir por WhatsApp</a><a class="btn2" href="#tabla">Ver tarifas</a></div></div>' +
+    '<div class="pie"><span>Manga · Cartagena de Indias</span><span>' + String(++PAG).padStart(2, '0') + '</span></div></section>';
+  const y = window.scrollY;
+  $('catalogo').innerHTML = h;
+  fotos(document);
+  window.scrollTo(0, y);
+}
+/* Fotos como fondo: cargan al acercarse (pantalla) o todas de una (PDF) */
+let OBS = null;
+const ponFoto = e => { if (!e.dataset.ok) { e.dataset.ok = 1; e.style.backgroundImage = 'url(img/' + e.dataset.f + '.jpg)'; } };
+function fotos(raiz) {
+  const l = raiz.querySelectorAll('.ph[data-f]');
+  if (ESTATICO || !('IntersectionObserver' in window)) { l.forEach(ponFoto); return; }
+  OBS = OBS || new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { ponFoto(x.target); OBS.unobserve(x.target); } }), { rootMargin: '900px' });
+  l.forEach(e => e.dataset.ok ? 0 : OBS.observe(e));
+}
+function todasLasFotos() {
+  const l = [...document.querySelectorAll('.ph[data-f]')]; l.forEach(ponFoto);
+  const urls = [...new Set(l.map(e => 'img/' + e.dataset.f + '.jpg'))].concat(['img/logo.png', 'img/icono.png']);
+  return Promise.all(urls.map(u => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = u; setTimeout(r, 15000); })));
+}
+function estado(tipo, txt) { $('punto').className = $('punto2').className = 'punto ' + tipo; $('estado').textContent = txt; }
+function estadoListo() {
+  if (!T) return;
+  estado(FUENTE === 'vivo' ? 'ok' : 'car', FUENTE === 'vivo' ? 'Tarifas de LobbyPMS al día · leídas ' + leidoTxt() : 'Tarifa guardada de ' + leidoTxt() + ' · buscando la actual…');
+}
+
+/* ============ Fechas y personas ============ */
+function ponerFechas() {
+  const a = $('f-in'), b = $('f-out'), min = hoy(), max = T && T.hasta ? T.hasta : mas(min, 90);
+  a.min = min; a.max = max; b.min = mas(SEL.in, 1); b.max = mas(max, 1);
+  a.value = SEL.in; b.value = SEL.out;
+}
+function cambio() {
+  const b = $('f-out').value;
+  SEL.out = esF(b) && b > SEL.in ? b : mas(SEL.in, 1);
+  if (SEL.out > mas(SEL.in, 30)) SEL.out = mas(SEL.in, 30);
+  const u = new URL(location.href), def = SEL.in === hoy() && SEL.out === mas(SEL.in, 1);
+  for (const k of ['llegada', 'salida', 'personas']) u.searchParams.delete(k);
+  if (!def) { u.searchParams.set('llegada', SEL.in); u.searchParams.set('salida', SEL.out); }
+  if (SEL.per !== 2) u.searchParams.set('personas', SEL.per);
+  history.replaceState(null, '', u);
+  ponerFechas(); pintar();
+}
+$('f-in').addEventListener('change', () => { const n = Math.max(1, nN()); const a = $('f-in').value; if (esF(a) && a >= hoy()) { SEL.in = a; SEL.out = mas(a, n); $('f-out').value = SEL.out; } cambio(); });
+$('f-out').addEventListener('change', cambio);
+$('p-menos').addEventListener('click', () => { if (SEL.per > 1) { SEL.per--; cambio(); } });
+$('p-mas').addEventListener('click', () => { if (SEL.per < 10) { SEL.per++; cambio(); } });
+$('resumen').addEventListener('click', () => { window.scrollTo({ top: $('inicio').querySelector('.coti').getBoundingClientRect().top + scrollY - 80, behavior: 'smooth' }); });
+
+/* ============ Cargar tarifas ============ */
+async function traer(url, ms) {
+  const c = new AbortController(), r = setTimeout(() => c.abort(), ms);
+  try { const x = await fetch(url, { signal: c.signal, cache: 'no-store' }); if (!x.ok) return null; return await x.json(); }
+  catch (e) { return null; } finally { clearTimeout(r); }
+}
+function usar(j, fuente) { if (!j || !j.ok || !Array.isArray(j.categorias) || !j.categorias.length) return false; T = j; FUENTE = fuente; ponerFechas(); pintar(); estadoListo(); return true; }
+async function cargar() {
+  fotos(document); ponerFechas(); pintar();
+  const guardado = traer('tarifas.json?' + Date.now(), 10000).then(j => { if (FUENTE !== 'vivo') usar(j, 'guardado'); });
+  if (ESTATICO) { await guardado; await todasLasFotos(); await document.fonts.ready; window.LISTO = !!T; return; }
+  const vivo = await traer(PROXY, 75000);
+  await guardado;
+  if (!usar(vivo, 'vivo')) {
+    if (T) estado('mal', 'No se pudo consultar LobbyPMS ahora. Tarifa guardada de ' + leidoTxt() + '.');
+    else estado('mal', 'No se pudieron cargar las tarifas. Revisa la conexión y vuelve a abrir.');
+  }
+}
+
+/* ============ Exportar en PDF ============ */
+let tt; function toast(t, ms) { const e = $('toast'); e.textContent = t; e.classList.add('ver'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('ver'), ms || 3200); }
+const nombrePdf = () => 'Cotizacion_Bahia79_para_' + SEL.per + (SEL.per === 1 ? '_persona_' : '_personas_') + fMin(SEL.in).replace(' ', '') + '_a_' + fMin(SEL.out).replace(' ', '');
+const script = src => new Promise((r, x) => { if (document.querySelector('script[src="' + src + '"]')) return r(); const s = document.createElement('script'); s.src = src; s.onload = r; s.onerror = x; document.head.appendChild(s); });
+const cuadro = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+let PDF_ARCHIVO = null;
+
+// Arma el PDF dentro del navegador, hoja por hoja, con el mismo diseño A4 en cualquier aparato.
+async function armarPdf() {
+  const velo = $('velo'), movil = $('css-movil'), pdfCss = $('css-pdf'), y = scrollY, sitio = movil.nextSibling, padre = movil.parentNode;
+  $('velo-arma').hidden = false; $('velo-listo').hidden = true; $('velo-prog').style.width = '4%'; $('velo-txt').textContent = 'Cargando fotos…'; velo.classList.add('ver');
+  try {
+    await Promise.all([script('vendor/html2canvas.min.js'), script('vendor/jspdf.umd.min.js'), todasLasFotos(), document.fonts.ready]);
+    movil.remove(); pdfCss.media = 'all'; window.scrollTo(0, 0);
+    await cuadro(); await cuadro();
+    const hojas = [...document.querySelectorAll('.hoja')], doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', compress: true });
+    for (let i = 0; i < hojas.length; i++) {
+      $('velo-txt').textContent = 'Hoja ' + (i + 1) + ' de ' + hojas.length; $('velo-prog').style.width = Math.round(6 + 92 * i / hojas.length) + '%';
+      const lienzo = await html2canvas(hojas[i], { scale: 1.8, backgroundColor: '#ffffff', useCORS: true, logging: false, windowWidth: 794, windowHeight: 1123, scrollX: 0, scrollY: 0, ignoreElements: e => e.id === 'velo' || e.id === 'barra' || e.id === 'toast' });
+      if (i) doc.addPage();
+      doc.addImage(lienzo.toDataURL('image/jpeg', 0.84), 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
+      lienzo.width = lienzo.height = 0;
+    }
+    const blob = doc.output('blob');
+    return new File([blob], nombrePdf() + '.pdf', { type: 'application/pdf' });
+  } finally {
+    pdfCss.media = 'print'; padre.insertBefore(movil, sitio); window.scrollTo(0, y);
+  }
+}
+function bajar(a) { const l = document.createElement('a'); l.href = URL.createObjectURL(a); l.download = a.name; document.body.appendChild(l); l.click(); l.remove(); toast('PDF descargado: ' + a.name); }
+async function exportar() {
+  if (!T) { toast('Espera un momento: aún se están cargando las tarifas.'); return; }
+  const tactil = matchMedia('(pointer:coarse)').matches || innerWidth < 900 || Q.has('archivo');
+  if (!tactil) {   // computador: la ventana de imprimir del navegador (Guardar como PDF)
+    toast('Preparando el PDF de tu cotización…', 5000);
+    await todasLasFotos();
+    const titulo = document.title; document.title = nombrePdf();
+    setTimeout(() => { window.print(); document.title = titulo; toast('En la ventana que se abre elige «Guardar como PDF».', 5000); }, 200);
+    return;
+  }
+  try {
+    PDF_ARCHIVO = await armarPdf();
+    $('velo-res').textContent = mensaje();
+    $('velo-compartir').hidden = !(navigator.canShare && navigator.canShare({ files: [PDF_ARCHIVO] }));
+    $('velo-arma').hidden = true; $('velo-listo').hidden = false;
+  } catch (e) { $('velo').classList.remove('ver'); toast('No se pudo armar el PDF. Intenta de nuevo.', 5000); window.__errPdf = String(e && e.message || e); }
+}
+document.querySelectorAll('[data-exportar]').forEach(b => b.addEventListener('click', exportar));
+const copiar = () => { try { return navigator.clipboard.writeText(mensaje()); } catch (e) {} };
+$('velo-compartir').addEventListener('click', async () => { copiar(); try { await navigator.share({ files: [PDF_ARCHIVO], title: 'Cotización Bahía 79 para ' + perTxt(SEL.per), text: mensaje() }); } catch (e) { if (!e || e.name !== 'AbortError') bajar(PDF_ARCHIVO); } });
+$('velo-bajar').addEventListener('click', () => { copiar(); bajar(PDF_ARCHIVO); });
+$('velo-cerrar').addEventListener('click', () => $('velo').classList.remove('ver'));
+cargar();
+</script>
+</body>
+</html>
